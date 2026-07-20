@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Intake Form — {{ clinic_name }}{% endblock %}
+{% block content %}
+
+<div class="card">
+    <h2>📋 New Client Intake Form</h2>
+    <p style="color:#666;margin-bottom:16px;">
+        Please complete this form before your first appointment. All information is confidential and protected under Ontario PHIPA regulations.
+    </p>
+
+    <form method="post">
+        <!-- Personal Info -->
+        <h3 style="margin-bottom:12px;color:#2d6a4f;">Personal Information</h3>
+        <div class="grid grid-2">
+            <div>
+                <label for="full_name">Full Name *</label>
+                <input type="text" id="full_name" name="full_name" required>
+            </div>
+            <div>
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" value="{{ prefill_email }}" required>
+            </div>
+        </div>
+        <div class="grid grid-2">
+            <div>
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            <div>
+                <label for="date_of_birth">Date of Birth</label>
+                <input type="date" id="date_of_birth" name="date_of_birth">
+            </div>
+        </div>
+
+        <hr style="margin:24px 0;border:none;border-top:1px solid #eee;">
+
+        <!-- Consent -->
+        <h3 style="margin-bottom:12px;color:#2d6a4f;">Informed Consent</h3>
+        <div style="background:#f8f9fa;padding:16px;border-radius:8px;margin-bottom:12px;font-size:0.9rem;color:#555;">
+            <p>Massage therapy is a regulated health profession in Ontario. By providing consent, you acknowledge:</p>
+            <ul style="margin:8px 0 0 20px;">
+                <li>You understand the nature of massage therapy treatment</li>
+                <li>You may withdraw consent at any time during the session</li>
+                <li>Your personal health information is protected under PHIPA</li>
+            </ul>
+        </div>
+        <div style="margin-bottom:12px;">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:400;">
+                <input type="checkbox" name="consent_treatment" checked style="width:auto;">
+                I consent to massage therapy treatment
+            </label>
+        </div>
+        <div style="margin-bottom:12px;">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:400;">
+                <input type="checkbox" name="consent_assessment" checked style="width:auto;">
+                I consent to physical assessment as part of treatment
+            </label>
+        </div>
+
+        <hr style="margin:24px 0;border:none;border-top:1px solid #eee;">
+
+        <!-- Health History -->
+        <h3 style="margin-bottom:12px;color:#2d6a4f;">Health History</h3>
+
+        <label for="primary_complaint">Primary Complaint / Reason for Visit</label>
+        <textarea id="primary_complaint" name="primary_complaint" placeholder="What brings you in today? Describe your symptoms, when they started, etc."></textarea>
+
+        <div class="grid grid-2">
+            <div>
+                <label for="pain_level">Current Pain Level (0–10)</label>
+                <select id="pain_level" name="pain_level">
+                    <option value="0">0 — No pain</option>
+                    <option value="2">2 — Mild</option>
+                    <option value="4">4 — Moderate</option>
+                    <option value="5" selected>5 — Moderate</option>
+                    <option value="7">7 — Severe</option>
+                    <option value="9">9 — Very severe</option>
+                    <option value="10">10 — Worst possible</option>
+                </select>
+            </div>
+            <div>
+                <label for="occupation">Occupation</label>
+                <input type="text" id="occupation" name="occupation" placeholder="e.g. Software Developer">
+            </div>
+        </div>
+
+        <label for="medical_conditions">Medical Conditions (past & present)</label>
+        <textarea id="medical_conditions" name="medical_conditions" placeholder="e.g. Hypertension, Diabetes, Arthritis, Heart conditions..."></textarea>
+
+        <label for="medications">Current Medications</label>
+        <textarea id="medications" name="medications" placeholder="List any medications, supplements, or herbal remedies..."></textarea>
+
+        <label for="allergies">Allergies</label>
+        <textarea id="allergies" name="allergies" placeholder="e.g. Latex, nuts, medications..."></textarea>
+
+        <label for="surgeries">Past Surgeries</label>
+        <textarea id="surgeries" name="surgeries" placeholder="List any surgeries and approximate dates..."></textarea>
+
+        <label for="current_treatments">Current Treatments (other healthcare providers)</label>
+        <textarea id="current_treatments" name="current_treatments" placeholder="e.g. Physiotherapy, Chiropractic, Acupuncture..."></textarea>
+
+        <hr style="margin:24px 0;border:none;border-top:1px solid #eee;">
+
+        <!-- Lifestyle -->
+        <h3 style="margin-bottom:12px;color:#2d6a4f;">Lifestyle</h3>
+        <div class="grid grid-2">
+            <div>
+                <label for="activity_level">Activity Level</label>
+                <select id="activity_level" name="activity_level">
+                    <option value="sedentary">Sedentary (mostly sitting)</option>
+                    <option value="moderate" selected>Moderate (some walking/exercise)</option>
+                    <option value="active">Active (regular exercise)</option>
+                    <option value="very_active">Very Active (athletic training)</option>
+                </select>
+            </div>
+            <div>
+                <label for="stress_level">Stress Level (0–10)</label>
+                <select id="stress_level" name="stress_level">
+                    <option value="2">2 — Low</option>
+                    <option value="5" selected>5 — Moderate</option>
+                    <option value="8">8 — High</option>
+                    <option value="10">10 — Extreme</option>
+                </select>
+            </div>
+        </div>
+
+        <label for="sleep_quality">Sleep Quality</label>
+        <select id="sleep_quality" name="sleep_quality">
+            <option value="poor">Poor — difficulty falling/staying asleep</option>
+            <option value="fair" selected>Fair — some nights are better than others</option>
+            <option value="good">Good — generally restful sleep</option>
+            <option value="excellent">Excellent — wake up refreshed</option>
+        </select>
+
+        <hr style="margin:24px 0;border:none;border-top:1px solid #eee;">
+
+        <!-- Contraindications -->
+        <h3 style="margin-bottom:12px;color:#2d6a4f;">Contraindications</h3>
+        <p style="color:#666;margin-bottom:12px;font-size:0.9rem;">Check any that apply (this helps your RMT prepare safely):</p>
+        <div class="grid grid-2" style="font-size:0.9rem;">
+            {% set contra_items = [
+                "Pregnancy", "Recent injury", "Fever or infection", "Skin condition or rash",
+                "Blood clotting disorder", "Cancer (current or recent)", "Recent surgery (within 6 weeks)",
+                "Osteoporosis", "High blood pressure (uncontrolled)", "Nerve condition (e.g. MS, ALS)"
+            ] %}
+            {% for item in contra_items %}
+            <label style="display:flex;align-items:center;gap:8px;font-weight:400;">
+                <input type="checkbox" name="contra_{{ item|lower|replace(' ','_')|replace('(','')|replace(')','') }}" style="width:auto;">
+                {{ item }}
+            </label>
+            {% endfor %}
+        </div>
+
+        <label for="additional_notes" style="margin-top:16px;">Additional Notes</label>
+        <textarea id="additional_notes" name="additional_notes" placeholder="Anything else you'd like your RMT to know?"></textarea>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:20px;width:100%;">
+            Submit Intake Form
+        </button>
+    </form>
+</div>
+
+{% endblock %}

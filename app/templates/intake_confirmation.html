@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Intake Submitted — {{ clinic_name }}{% endblock %}
+{% block content %}
+
+<div class="card" style="text-align:center;">
+    <h2 style="font-size:2rem;margin-bottom:8px;">📋</h2>
+    <h2>Intake Form Submitted</h2>
+    <p style="color:#666;">Thank you, {{ client_name }}! Your health history has been securely saved.</p>
+
+    <div style="background:#f0fff4;border-radius:12px;padding:16px;margin:24px 0;text-align:left;">
+        <p><strong>✅ Consent received</strong> — for treatment & assessment</p>
+        <p><strong>🔒 PHIPA compliant</strong> — your data is encrypted and stored locally</p>
+        <p><strong>📋 Ready for your visit</strong> — your RMT will review before your session</p>
+    </div>
+
+    <p style="color:#666;">See you at your appointment!</p>
+</div>
+
+{% endblock %}

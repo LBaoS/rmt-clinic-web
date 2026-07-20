@@ -1,0 +1,24 @@
+[project]
+name = "rmt-clinic-web"
+version = "0.1.0"
+description = "Solo RMT clinic web service — booking, intake forms, admin dashboard"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.0.0",
+    "passlib[bcrypt]>=1.7.4",
+]
+
+[project.scripts]
+rmt-clinic = "app.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

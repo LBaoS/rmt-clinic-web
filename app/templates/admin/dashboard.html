@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — {{ clinic_name }}{% endblock %}
+{% block content %}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <h1 style="color:#2d6a4f;">📊 Dashboard</h1>
+    <div>
+        <span style="color:#666;margin-right:12px;">{{ today_str }}</span>
+        <a href="/admin/logout" class="btn btn-secondary btn-sm">Logout</a>
+    </div>
+</div>
+
+<!-- Today's Appointments -->
+<div class="card">
+    <h2>📅 Today's Appointments</h2>
+    {% if today_apts %}
+    <table>
+        <thead>
+            <tr><th>Time</th><th>Client</th><th>Service</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for apt, client in today_apts %}
+            <tr>
+                <td>{{ apt.start_time.strftime('%I:%M %p') }}</td>
+                <td><strong>{{ client.full_name }}</strong><br><span style="font-size:.85rem;color:#666;">{{ client.email }}</span></td>
+                <td>{{ apt.service_type }}</td>
+                <td><span class="badge badge-{{ apt.status }}">{{ apt.status }}</span></td>
+                <td>
+                    {% if apt.status == 'confirmed' %}
+                    <form method="post" action="/admin/appointments/{{ apt.id }}/cancel" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Cancel this appointment?')">Cancel</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#666;">No appointments today.</p>
+    {% endif %}
+</div>
+
+<!-- Upcoming -->
+<div class="card">
+    <h2>📆 Upcoming (Next 7 Days)</h2>
+    {% if upcoming_apts %}
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Time</th><th>Client</th><th>Service</th></tr>
+        </thead>
+        <tbody>
+            {% for apt, client in up_apt_data %}
+            <tr>
+                <td>{{ apt.start_time.strftime('%a, %b %d') }}</td>
+                <td>{{ apt.start_time.strftime('%I:%M %p') }}</td>
+                <td><strong>{{ client.full_name }}</strong></td>
+                <td>{{ apt.service_type }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#666;">No upcoming appointments in the next 7 days.</p>
+    <p>
+        <a href="/book" class="btn btn-secondary btn-sm">Booking Page →</a>
+    </p>
+    {% endif %}
+</div>
+
+<!-- Recent Intake Forms -->
+<div class="card">
+    <h2>📋 Recent Intake Forms</h2>
+    {% if intakes %}
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Client</th><th>Complaint</th><th>Pain</th></tr>
+        </thead>
+        <tbody>
+            {% for form, client in intakes %}
+            <tr>
+                <td>{{ form.created_at.strftime('%b %d, %Y') if form.created_at else '—' }}</td>
+                <td><strong>{{ client.full_name if client else 'Unknown' }}</strong></td>
+                <td>{{ form.primary_complaint[:60] if form.primary_complaint else '—' }}</td>
+                <td>{{ form.pain_level if form.pain_level is not none else '—' }}/10</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#666;">No intake forms submitted yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

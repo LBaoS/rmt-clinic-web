@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed — {{ clinic_name }}{% endblock %}
+{% block content %}
+
+<div class="card" style="text-align:center;">
+    <h2 style="font-size:2rem;margin-bottom:8px;">✅</h2>
+    <h2>Booking Confirmed!</h2>
+    <p style="color:#666;">Your appointment has been scheduled.</p>
+
+    <div style="background:#f0fff4;border-radius:12px;padding:20px;margin:24px 0;text-align:left;">
+        <div style="margin-bottom:12px;">
+            <strong>Client:</strong> {{ client_name }}
+        </div>
+        <div style="margin-bottom:12px;">
+            <strong>Date:</strong> {{ date }}
+        </div>
+        <div style="margin-bottom:12px;">
+            <strong>Time:</strong> {{ time }}
+        </div>
+        <div style="margin-bottom:12px;">
+            <strong>Service:</strong> {{ service }} ({{ duration }})
+        </div>
+    </div>
+
+    <p style="color:#666;margin-bottom:16px;">
+        You'll receive a reminder before your appointment.
+    </p>
+
+    <p style="color:#666;">
+        Before your first visit, please complete our digital intake form:
+    </p>
+    <a href="/intake" class="btn btn-primary" style="margin-top:8px;">
+        Fill Out Intake Form
+    </a>
+</div>
+
+{% endblock %}
